@@ -1,0 +1,14 @@
+# Joins the shared "reverse-proxy" network (see ../reverse-proxy): the container is reachable as "nono" on port 8080.
+# No port is published on the host. Matching Caddy block (already in reverse-proxy/caddy/Caddyfile):
+#   nono.kickflip.duckdns.org { import common  reverse_proxy nono:8080 }
+services:
+  nono:
+    build: .
+    image: nonobestia:latest
+    container_name: nono
+    restart: unless-stopped
+    networks: [reverse-proxy]
+
+networks:
+  reverse-proxy:
+    external: true
